@@ -1,0 +1,43 @@
+# Local planning material is not part of the public project.
+/HardWare++推进看板.xlsx
+/HardWare++项目大纲与执行计划.md
+/立项草案.md
+~$*
+
+# Local credentials and settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.ssh/
+.gh/
+credentials*.json
+secrets*.json
+*.local.*
+
+# Generated exports, working EDA projects and raw evidence (review before sharing)
+/runs/
+/output/
+/private/
+*.eprj3
+*.epro
+*.log
+*.bak
+*.tmp
+/hardware-pp-design.json
+/hwforge-design.json
+/channels-*.csv
+
+# Environments and caches
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

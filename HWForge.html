@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HardWare++ · 指示板产品族</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f3b;background:#f1f4f6;font:14px/1.55 'Segoe UI','Microsoft YaHei',sans-serif}main{max-width:1260px;margin:auto;padding:26px 28px}header,.bar,.row,.brand{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand{font-size:21px;font-weight:750;letter-spacing:-.4px}.mark{background:#13766a;color:white;border-radius:10px;padding:5px 10px;font:700 20px monospace}.sub,small{color:#566e7c;font-size:12px;font-weight:400}.tag{border:1px solid #cad8dd;padding:4px 10px;border-radius:6px;font-size:12px;color:#46616d}h1{font-size:26px;letter-spacing:-.6px;margin:28px 0 4px}h2{font-size:15px;margin:0}p{margin:4px 0 12px}button,input,select,textarea{font:inherit;border-radius:7px;border:1px solid #c7d4d9;background:white;color:inherit;padding:8px 12px}button{cursor:pointer;font-weight:600}button:hover{border-color:#13766a;background:#f2faf8}button.primary{background:#116c61;border-color:#116c61;color:white}button:disabled{opacity:.5;cursor:not-allowed}.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin:20px 0 16px}.panel{border:1px solid #dbe3e7;background:white;border-radius:14px;overflow:hidden}.bar{padding:15px 19px}.canvas{background-color:#132731;background-image:radial-gradient(#334c56 1px,transparent 1px);background-size:20px 20px;height:312px;overflow:auto;color:white;position:relative}.world{position:relative;min-width:610px;height:100%;overflow:hidden}.node{position:absolute;width:158px;border-radius:10px;border:1px solid #49616e;background:#203b49;box-shadow:0 8px 16px #0002;user-select:none;cursor:grab;touch-action:none}.node strong,.node em{display:block;padding:12px;font-style:normal}.node strong{border-bottom:1px solid #45606a;color:#a7f4d6}.node em{font:13px/1.7 Consolas,monospace;white-space:pre-line;color:#f2f7f9}.pin{position:absolute;top:50%;background:#8ae7c4;border:3px solid #203b49;border-radius:50%;width:17px;height:17px;padding:0;transform:translateY(-50%)}.pin:hover,.pin.sel{background:#ffce82}.out{right:-10px}.in{left:-10px}svg{position:absolute;width:100%;height:100%;pointer-events:none}.note{position:absolute;left:18px;bottom:12px;color:#b8d3dd;font-size:12px;pointer-events:none}.controls{padding:18px}.controls label{display:block;font-size:13px;color:#405a67;margin:14px 0 5px}.controls select,.controls input{width:100%}.controls .row{gap:8px;flex-wrap:nowrap}.controls .row>*{flex:1}.controls button{font-size:13px}.controls p{margin-top:13px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.card{text-align:left;border-radius:12px;padding:16px 18px;min-width:0;font-weight:400}.card.active{border:2px solid #13766a;padding:15px 17px}.ok,.bad{font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;color:#126657;background:#e1f6ee}.bad{color:#a23f22;background:#ffebe1}.value{font:600 25px/1.8 Consolas,monospace;letter-spacing:-.6px}.meter{height:5px;background:#edf2f4;border-radius:5px;margin:5px 0 10px}.meter div{height:100%;border-radius:5px;background:#22a58b}.danger{color:#ad401c}.details{padding:0 19px 18px}.details code{font:13px Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;border-bottom:1px solid #e6edef;padding:9px 5px}th{color:#516975;font-weight:500}details{margin-top:15px;padding:16px 19px}summary{cursor:pointer;font-weight:600}textarea{width:100%;height:310px;font:13px/1.55 Consolas,monospace;background:#f6f9fa;margin:12px 0;resize:vertical}footer{padding:17px 0;color:#576e7a;font-size:12px}#msg{min-height:20px}button:focus-visible{outline:3px solid #e4a136} @media(max-width:940px){.grid{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.controls label{margin:0}.controls p,.controls h2{grid-column:1/-1}}@media(max-width:650px){main{padding:14px}.results,.controls{display:grid;grid-template-columns:1fr}.card{padding:12px}.card.active{padding:11px}.details{overflow:auto}h1{font-size:21px}}
+</style>
+<main>
+<header><div class="brand"><span class="mark">HW++</span> HardWare++ <span class="tag">概念验证 01</span></div><span class="sub">本地离线 · 设计预检 · 未连接 EDA</span></header>
+<h1>一份设计，三个型号</h1><p>试试将公共电阻改为 330 Ω，再给 16 路版单独保留 470 Ω。看哪些型号受影响，为什么。</p>
+<div class="grid"><section class="panel"><div class="bar"><h2>模块连接图 · <span id="variant"></span></h2><button id="layout">复位视图</button></div>
+<div class="canvas"><div class="world" id="world"><svg id="wires"></svg><div id="nodes"></div><div class="note" id="hint" role="status"></div></div></div>
+<div class="bar"><span class="sub">拖动模块调整视图，依次点击两端圆点可断开或重连。地线隐含共地。</span></div></section>
+<section class="panel controls"><h2>设计参数</h2><label for="res">公共限流电阻（Ω）</label><select id="res"></select><label for="budget">驱动总电流预算（mA）</label><input id="budget" type="number" min="1" max="200" step="1" value="50">
+<label for="override" id="overlabel">当前型号电阻</label><select id="override"></select>
+<p class="sub">假设全亮，输出高电平 3.3 V、LED 正向压降 2.0 V。每路电流 = (3.3 − 2.0) / R。</p>
+<div class="row"><button id="reset">恢复示例</button><button id="save" class="primary">导出设计</button></div></section></div>
+<div class="results" id="results"></div>
+<section class="panel"><div class="bar"><h2 id="title"></h2><button id="csv">导出当前型号 BOM 草稿</button></div><div class="details" id="report"></div></section>
+<details class="panel" id="editor"><summary>编辑设计源数据 · JSON</summary><p class="sub">修改 channels 可试验 1–16 路。当前版本固定三种型号及模块类型；应用后可在画布中继续编辑。未应用的文本不参与预检。</p><textarea id="source" spellcheck="false" aria-label="设计源数据"></textarea><div class="row"><button id="apply" class="primary">应用并重新预检</button><button id="reload">放弃文本修改</button><span class="sub" id="msg" role="status"></span></div></details>
+<footer>仅检查示例接口、通道数和标称总电流；表内为逻辑连接及通道物料，不含真实主控、供电和连接器选型。未计算公差、温升或逐脚极限，未生成原理图、PCB 或 DRC 结果。刷新前请导出设计。</footer>
+</main>
+<script id="model">
+'use strict';
+const resistors=[220,330,390,470,510,680,1000];
+const edges=['supply.out>driver.in','driver.out>led.in'];
+function example(){return {schema:1,ohms:470,budgetMA:50,links:[...edges],variants:[4,8,16].map(channels=>({channels,override:null}))}}
+function validate(d){
+ const int=(x,max)=>Number.isInteger(x)&&x>0&&x<=max;
+ const keys=(o,names)=>o&&typeof o==='object'&&Object.keys(o).sort().join(',')===names;
+ if(!keys(d,'budgetMA,links,ohms,schema,variants')||d.schema!==1||!resistors.includes(d.ohms)||!int(d.budgetMA,200))throw Error('请检查字段、公共电阻和 1–200 mA 的整数预算');
+ if(!Array.isArray(d.links)||!d.links.every(x=>edges.includes(x))||new Set(d.links).size!==d.links.length)throw Error('连接必须是支持的端口对且不可重复');
+ if(!Array.isArray(d.variants)||d.variants.length!==3||!d.variants.every(v=>keys(v,'channels,override')&&int(v.channels,16)&&(v.override===null||resistors.includes(v.override))))throw Error('需要三个型号，每个型号 1–16 路，电阻为支持的值或 null');
+ return d;
+}
+function compile(d){
+ validate(d);
+ return d.variants.map((v,index)=>{
+  const r=v.override??d.ohms, n=v.channels, total=1300*n/r;
+  const errors=[];
+  if(!d.links.includes(edges[0]))errors.push('缺少驱动供电');
+  if(!d.links.includes(edges[1]))errors.push('缺少输出总线');
+  if(1300*n>d.budgetMA*r)errors.push('总电流超出预算 '+(total-d.budgetMA).toFixed(2)+' mA');
+  const channels=Array.from({length:n},(_,i)=>({id:'ch'+(i+1),out:'OUT'+(i+1),res:'R'+(i+1),led:'D'+(i+1)}));
+  return {index,n,r,total,errors,channels,custom:v.override!==null};
+ });
+}
+function bom(m){
+ if(m.errors.length)throw Error('预检未通过');
+ return ['位号,类型,标称值,数量',...m.channels.flatMap(c=>[`${c.res},电阻,${m.r} ohm,1`,`${c.led},LED,Vf 2.0 V,1`])].join('\r\n');
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),names=['基础版','标准版','扩展版'];
+let design=example(),current=2,chosen='',dirty=false;
+const options=resistors.map(r=>`<option value="${r}">${r} Ω</option>`).join('');
+$('res').innerHTML=options;$('override').innerHTML='<option value="">跟随公共值</option>'+options;
+const nodes=[['supply','01　供电','3.3 V\n共地参考'],['driver','02　驱动资源',''],['led','03　LED 阵列','']];
+for(const [i,[id,name]] of nodes.entries()){
+ const el=document.createElement('div');el.className='node';el.id=id;
+ const pin=dir=>`<button class="pin ${dir}" id="${id}.${dir}" title="${id}.${dir}" aria-label="${id}.${dir}"></button>`;
+ el.innerHTML=`<strong>${name}</strong><em></em>${i?pin('in'):''}${i<2?pin('out'):''}`;
+ $('nodes').append(el);
+ el.onpointerdown=e=>{if(e.target.closest('button'))return;let x=e.clientX-el.offsetLeft,y=e.clientY-el.offsetTop;el.setPointerCapture(e.pointerId);el.onpointermove=f=>{el.style.left=Math.min($('world').clientWidth-el.offsetWidth-12,Math.max(12,f.clientX-x))+'px';el.style.top=Math.min(164,Math.max(8,f.clientY-y))+'px';draw()}};
+ el.onlostpointercapture=()=>el.onpointermove=null;
+}
+function layout(){nodes.forEach(([id],i)=>{$(id).style.left=`calc(${i*45+5}% - ${i*79}px)`;$(id).style.top=[83,60,83][i]+'px'});draw()}
+function draw(){
+ const w=$('world').getBoundingClientRect();
+ function point(id){const r=$(id).getBoundingClientRect();return [r.left+r.width/2-w.left,r.top+r.height/2-w.top]}
+ $('wires').innerHTML=design.links.map(link=>{const [[x,y],[u,v]]=link.split('>').map(point),mid=(x+u)/2;return `<path d="M${x},${y} C${mid},${y} ${mid},${v} ${u},${v}" stroke="#81dfba" stroke-width="2.5" fill="none"/>`}).join('');
+}
+function clearPin(){if(chosen)$(chosen).classList.remove('sel');chosen=''}
+document.querySelectorAll('.pin').forEach(p=>p.onclick=()=>{
+ if(!chosen){chosen=p.id;p.classList.add('sel');$('hint').textContent='已选 '+chosen+' · 请选择另一端';return}
+ const link=edges.find(x=>x===chosen+'>'+p.id||x===p.id+'>'+chosen);clearPin();
+ if(!link){$('hint').textContent='端口不匹配：请连接供电与驱动，或驱动与 LED。';return}
+ design.links=design.links.includes(link)?design.links.filter(e=>e!==link):[...design.links,link];render();
+});
+function sync(){dirty=false;$('source').value=JSON.stringify(design,null,2);$('msg').textContent='与画布一致'}
+function render(){
+ clearPin();const models=compile(design),m=models[current];
+ $('hint').textContent=design.links.length===2?'电源 → 驱动 → 指示通道':'连接不完整 · 点击断线两端的圆点恢复';
+ $('variant').textContent=names[current];$('overlabel').textContent=names[current]+' · 电阻覆盖';
+ $('res').value=design.ohms;$('budget').value=design.budgetMA;$('override').value=design.variants[current].override??'';
+ nodes.forEach(([id,,text],i)=>$(id).querySelector('em').textContent=[text,`OUT × ${m.n}\n预算 ${design.budgetMA} mA`,`${m.n} × ${m.r} Ω\n${(m.total/m.n).toFixed(2)} mA / 路`][i]);draw();
+ $('results').innerHTML=models.map(a=>`<button aria-pressed="${a.index===current}" class="card ${a.index===current?'active':''}"><div class="row"><b>${names[a.index]} · ${a.n} 路</b><span class="${a.errors.length?'bad':'ok'}">${a.errors.length?'已拦截':'预检通过'}</span></div><div class="value">${a.total.toFixed(2)} <small>/ ${design.budgetMA} mA</small></div><div class="meter"><div style="width:${Math.min(100,a.total/design.budgetMA*100)}%;${a.errors.length?'background:#d06b42':''}"></div></div><small>${a.r} Ω · ${a.custom?'独立覆盖':'跟随公共值'} · ${a.n*2} 个通道器件</small></button>`).join('');
+ Array.from($('results').children).forEach((b,i)=>b.onclick=()=>{current=i;render()});
+ $('title').textContent=names[current]+' · 通道展开';$('csv').disabled=!!m.errors.length;
+ $('report').innerHTML=m.errors.length?`<p class="danger">${m.errors.join('；')}。已暂停当前型号 BOM 导出。</p>`:`<p class="sub">标称总电流余量 ${(design.budgetMA-m.total).toFixed(2)} mA · R1–R${m.n}，D1–D${m.n} · 输出为逻辑端口，未映射到实体引脚。</p><table><tr><th>实例</th><th>驱动端口</th><th>限流电阻</th><th>指示灯</th><th>返回</th></tr>${m.channels.map(c=>`<tr><td><code>${c.id}</code></td><td>${c.out}</td><td>${c.res} · ${m.r} Ω</td><td>${c.led}</td><td>GND</td></tr>`).join('')}</table>`;
+ if(!dirty)sync();else $('msg').textContent='文本未应用；应用后将替换当前画布参数';
+}
+$('source').oninput=()=>{dirty=true;$('msg').textContent='文本尚未应用'};
+$('apply').onclick=()=>{try{design=validate(JSON.parse($('source').value));dirty=false;render()}catch(e){$('msg').textContent=e.message}};
+$('reload').onclick=sync;$('layout').onclick=layout;
+$('reset').onclick=()=>{design=example();current=2;dirty=false;layout();render()};
+$('res').onchange=e=>{design.ohms=+e.target.value;render()};
+$('budget').onchange=e=>{if(e.target.value!==''&&e.target.checkValidity())design.budgetMA=+e.target.value;render()};
+$('override').onchange=e=>{design.variants[current].override=+e.target.value||null;render()};
+function download(name,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('save').onclick=()=>download('hardware-pp-design.json',JSON.stringify(design,null,2));
+$('csv').onclick=()=>download('channels-'+(current+1)+'.csv','\uFEFF'+bom(compile(design)[current]));
+window.addEventListener('resize',layout);layout();render();
+</script>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">HardWare++ · 共享设计与型号覆盖</title>
+  <desc id="desc">公共电阻 330 欧姆，4 路与 8 路跟随公共值，16 路独立使用 470 欧姆，均满足 50 毫安预算。</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#254356"/></pattern>
+    <g id="led"><rect width="12" height="19" rx="3" fill="#71ebca"/><path d="M3 4h6" stroke="white" stroke-width="2"/></g>
+    <g id="four"><use href="#led"/><use href="#led" x="18"/><use href="#led" x="36"/><use href="#led" x="54"/></g>
+    <g id="eight"><use href="#four"/><use href="#four" x="72"/></g>
+  </defs>
+  <rect width="1000" height="300" rx="18" fill="#0b2131"/><rect width="1000" height="300" rx="18" fill="url(#grid)"/>
+  <g fill="none" stroke="#5ad6b6" stroke-width="2.5"><path d="M279 150H380M380 58V242M380 58H424M380 150H424M380 242H424"/><circle cx="380" cy="150" r="5" fill="#5ad6b6"/></g>
+  <g fill="#143447" stroke="#326077"><rect x="36" y="47" width="244" height="206" rx="12"/><rect x="424" y="21" width="540" height="74" rx="10"/><rect x="424" y="113" width="540" height="74" rx="10"/><rect x="424" y="205" width="540" height="74" rx="10" stroke="#f3c47c"/></g>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#f3fafc">
+    <text x="60" y="88" font-size="24" font-weight="bold">HardWare<tspan fill="#71ebca">++</tspan></text>
+    <text x="60" y="124" fill="#a8c9da" font-size="14" letter-spacing="2">LED FAMILY</text>
+    <text x="60" y="177" font-size="38" font-weight="bold">330 Ω</text><text x="60" y="219" font-size="18" fill="#a8c9da">Budget: 50 mA</text>
+    <g font-size="19" font-weight="bold"><text x="446" y="54">4 CH</text><text x="446" y="146">8 CH</text><text x="446" y="238">16 CH</text></g>
+    <g font-size="14" fill="#a8c9da"><text x="446" y="76">330 Ω</text><text x="446" y="168">330 Ω</text><text x="446" y="260" fill="#f3c47c">470 Ω</text></g>
+    <use href="#four" x="526" y="49"/><use href="#eight" x="526" y="141"/><use href="#eight" x="526" y="233"/><use href="#eight" x="670" y="233"/>
+    <g font-size="20" text-anchor="end" fill="#71ebca"><text x="942" y="65">15.76 mA</text><text x="942" y="157">31.52 mA</text><text x="942" y="240">44.26 mA</text><text x="942" y="261" font-size="12" letter-spacing="1" fill="#f3c47c">OVERRIDE</text></g>
+  </g>
+</svg>
